@@ -1,0 +1,10 @@
+{
+  "name": "ringlet",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Ringlet — a tiny offline procedural open-world demo (WebGL2, vanilla JS, no dependencies).",
+  "scripts": {
+    "start": "node serve.mjs"
+  }
+}

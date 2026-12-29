@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ringlet — a tiny procedural open world</title>
+  <meta name="description" content="A small offline open-world demo: streamed procedural terrain, instanced props, LOD and fog in plain WebGL2.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230e1820'/%3E%3Cpath d='M5 22 13 10l5 7 3-4 6 9z' fill='%23f2b25c'/%3E%3Ccircle cx='23' cy='9' r='3' fill='%23ffe1a8'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./src/style.css">
+</head>
+<body>
+  <canvas id="view" tabindex="-1" aria-label="Ringlet 3D world"></canvas>
+
+  <div id="crosshair" aria-hidden="true"></div>
+
+  <!-- top-left: title + live engine stats -->
+  <div id="hud" class="panel">
+    <div class="brand">RINGLET <span>procedural island</span></div>
+    <div class="stats">
+      <span>fps</span><b id="s-fps">–</b>
+      <span>frame</span><b><i id="s-ms">–</i> ms</b>
+      <span>draw calls</span><b id="s-draws">–</b>
+      <span>triangles</span><b id="s-tris">–</b>
+      <span>chunks</span><b id="s-chunks">–</b>
+      <span>jobs</span><b id="s-queue">–</b>
+      <span>resolution</span><b id="s-scale">–</b>
+      <span>position</span><b id="s-pos">–</b>
+      <span>mode</span><b id="s-mode">–</b>
+    </div>
+  </div>
+
+  <!-- top-right: map + lantern tracker -->
+  <div id="mapwrap">
+    <canvas id="map" width="296" height="296" aria-label="Island map"></canvas>
+    <div class="map-label"><kbd>M</kbd> map</div>
+  </div>
+
+  <div id="lanterns" class="panel">
+    <div class="lantern-head">LANTERN-STONES <b id="l-count">0 / 7</b></div>
+    <div class="lantern-next" id="l-next">–</div>
+  </div>
+
+  <div id="hint" class="hidden">
+    <kbd>WASD</kbd> move · <kbd>Mouse</kbd> look · <kbd>Shift</kbd> sprint · <kbd>Space</kbd> jump · <kbd>F</kbd> fly · <kbd>M</kbd> map · <kbd>Esc</kbd> pause
+  </div>
+
+  <div id="toast" role="status"></div>
+  <div id="error" class="hidden" role="alert"></div>
+
+  <!-- start / loading / pause overlay -->
+  <div id="overlay">
+    <div class="card">
+      <div class="eyebrow"><span class="dot"></span> OFFLINE WEBGL2 DEMO</div>
+      <h1>RINGLET</h1>
+      <p class="tagline">A hand-sized open world that bakes itself as you walk. No textures, no model files, no network — just maths, WebGL2 and a few workers.</p>
+
+      <div class="progress"><div id="bar"></div></div>
+      <div class="progress-text" id="progress-text">Waking the island…</div>
+
+      <button id="enter" disabled>Loading…</button>
+
+      <div class="controls">
+        <div><span class="ks"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></span><span>move</span></div>
+        <div><span class="ks"><kbd>Mouse</kbd></span><span>look around</span></div>
+        <div><span class="ks"><kbd>Shift</kbd></span><span>sprint</span></div>
+        <div><span class="ks"><kbd>Space</kbd></span><span>jump / rise</span></div>
+        <div><span class="ks"><kbd>F</kbd></span><span>toggle fly mode</span></div>
+        <div><span class="ks"><kbd>C</kbd></span><span>descend while flying</span></div>
+        <div><span class="ks"><kbd>M</kbd> <kbd>H</kbd></span><span>map / HUD</span></div>
+        <div><span class="ks"><kbd>Esc</kbd></span><span>pause</span></div>
+      </div>
+
+      <p class="foot">Find the seven lantern-stones scattered across the island. Everything here was generated on your machine.</p>
+    </div>
+  </div>
+
+  <noscript><div class="noscript">Ringlet needs JavaScript (and WebGL2) to run.</div></noscript>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
